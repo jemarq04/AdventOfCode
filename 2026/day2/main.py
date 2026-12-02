@@ -20,9 +20,8 @@ def rearrange(instruction: str) -> str:
     waypoints = list(instruction)
 
     for _ in range(len(instruction)):
-        optimal_waypoints = [
-            cycle[i % len(cycle)] for i in range(cycle.find(cur_pos), cycle.find(cur_pos) - len(cycle), -1)
-        ]
+        cur_idx = cycle.find(cur_pos)
+        optimal_waypoints = cycle[cur_idx::-1] + cycle[:cur_idx:-1]
         for wp in optimal_waypoints:
             if wp in waypoints:
                 cur_pos = wp
