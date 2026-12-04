@@ -39,36 +39,28 @@ def main():
                     if ii == i and jj <= j:
                         continue  # only check after current position
 
-                    if inputs[ii][jj] == "#":
-                        shift_i = ii - i
-                        shift_j = jj - j
+                    if inputs[ii][jj] != "#":
+                        continue
 
-                        # To avoid double counting rotated squares or diamonds
-                        if shift_i > abs(shift_j) or shift_i == shift_j:
-                            continue
+                    shift_i = ii - i
+                    shift_j = jj - j
 
-                        check = []
-                        if shift_i == -shift_j:
-                            # diamond
-                            check = [(shift_i, -shift_j), (2 * shift_i, 0)]
-                        elif shift_i == 0:
-                            # no rotation
-                            check = [(shift_j, 0), (shift_j, shift_j)]
-                        else:
-                            # rotated square
-                            check = [
-                                (abs(shift_j), -sign(shift_j) * shift_i),
-                                (shift_i + abs(shift_j), -sign(shift_j) * shift_i + shift_j),
-                            ]
+                    # To avoid double counting squares
+                    if shift_i > abs(shift_j) or shift_i == shift_j:
+                        continue
 
-                        if all(
-                            0 <= i + shift[0] < len(inputs)
-                            and 0 <= j + shift[1] < len(inputs[i + shift[0]])
-                            and inputs[i + shift[0]][j + shift[1]] == "#"
-                            for shift in check
-                        ):
-                            # print(f"Found square at {i},{j} with shifts {shift_i}, {shift_j}")
-                            result_part2 += 1
+                    check = [
+                        (abs(shift_j), -sign(shift_j) * shift_i),
+                        (shift_i + abs(shift_j), -sign(shift_j) * shift_i + shift_j),
+                    ]
+                    if all(
+                        0 <= i + shift[0] < len(inputs)
+                        and 0 <= j + shift[1] < len(inputs[i + shift[0]])
+                        and inputs[i + shift[0]][j + shift[1]] == "#"
+                        for shift in check
+                    ):
+                        # print(f"Found square at {i},{j} with shifts {shift_i}, {shift_j}")
+                        result_part2 += 1
 
     print("Part 2:", result_part2)
 
