@@ -94,9 +94,9 @@ def main() -> None:
             break
     print("Part 1:", result_part1)
 
+    result_part2 = ""
     target = TARGET_EXAMPLE if args.example else TARGET
     base_coords = BASE_COORDS_EXAMPLE if args.example else BASE_COORDS
-    result_part2 = ""
     while True:
         coords = get_potential_coords(vertex_edges, base_coords, target)
         if len(coords) == 1:
@@ -108,7 +108,6 @@ def main() -> None:
         added = 0
         add_max = 5
         for vtx in vertex_edges:
-            print(vtx)
             if vtx not in base_coords:
                 temp = get_potential_coords(vertex_edges, base_coords, vtx)
                 if len(temp) == 1:
