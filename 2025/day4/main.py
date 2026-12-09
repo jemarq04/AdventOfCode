@@ -1,9 +1,7 @@
-def main():
+def main() -> None:
     grid = []
     with open("inputs.txt") as infile:
-        for line in infile:
-            line = line.strip()
-            grid.append(list(line))
+        grid.extend(list(line.strip()) for line in infile)
 
     def remove_rolls(grid: list[list[str]]) -> (int, list[list[str]]):
         removed = []

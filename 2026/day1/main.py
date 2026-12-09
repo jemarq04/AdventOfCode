@@ -1,5 +1,7 @@
-def main():
-    FREQ = 3
+FREQ = 3
+
+
+def main() -> None:
 
     inputs = []
     with open("input.txt") as infile:

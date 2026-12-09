@@ -1,4 +1,4 @@
-def main():
+def main() -> None:
     result_part1 = 0
     result_part2 = 0
 

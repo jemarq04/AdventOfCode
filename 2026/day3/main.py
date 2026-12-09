@@ -1,4 +1,4 @@
-def main():
+def main() -> None:
     inputs = []
     with open("inputs.txt") as infile:
         inputs.extend(list(line.strip()) for line in infile)

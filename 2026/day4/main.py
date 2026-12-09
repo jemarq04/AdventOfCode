@@ -63,7 +63,7 @@ def solve2(inputs: str) -> int:
     return result
 
 
-def main():
+def main() -> None:
     inputs = []
     with open("inputs.txt") as infile:
         inputs.extend(line.strip() for line in infile)

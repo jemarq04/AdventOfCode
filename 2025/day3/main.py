@@ -1,6 +1,8 @@
-def main():
-    MAX_DIGITS_PART1 = 2
-    MAX_DIGITS_PART2 = 12
+MAX_DIGITS_PART1 = 2
+MAX_DIGITS_PART2 = 12
+
+
+def main() -> None:
 
     def find_max_digit(bank: str, begin: int, end: int) -> (int, int):
         val = bank[begin:end]
@@ -15,7 +17,7 @@ def main():
                     break
         return begin + max_index, max_digit
 
-    def get_max_joltage(bank: str, num_digits: int):
+    def get_max_joltage(bank: str, num_digits: int) -> int:
         idx = -1
         result = 0
         for power in range(num_digits - 1, -1, -1):

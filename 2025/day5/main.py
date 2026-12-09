@@ -1,4 +1,4 @@
-def main():
+def main() -> None:
     fresh_ranges = []
     ingredients = []
     with open("inputs.txt") as infile:

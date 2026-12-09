@@ -1,4 +1,4 @@
-def main():
+def main() -> None:
     grid = []
     with open("inputs.txt") as infile:
         grid.extend(list(line.strip()) for line in infile)

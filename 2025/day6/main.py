@@ -1,7 +1,7 @@
 from math import prod
 
 
-def main():
+def main() -> None:
     filename = "inputs.txt"
     inputs = []
     with open(filename) as infile:

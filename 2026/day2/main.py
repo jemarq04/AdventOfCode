@@ -31,7 +31,7 @@ def rearrange(instruction: str) -> str:
     return new_instruction
 
 
-def main():
+def main() -> None:
     instruction = ""
     with open("inputs.txt") as infile:
         instruction = next(infile).strip()

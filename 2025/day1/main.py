@@ -1,8 +1,9 @@
-def main():
-    START = 50
-    TRIGGER = 0
-    MAX = 100
+START = 50
+TRIGGER = 0
+MAX = 100
 
+
+def main() -> None:
     with open("inputs.txt") as infile:
         count = 0
         new_count = 0
