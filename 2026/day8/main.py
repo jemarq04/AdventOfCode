@@ -19,11 +19,9 @@ def get_char(seed: str, m: int) -> str:
     l = get_length(n)
     # this means the lth character is also the nth by construction
 
-    # iterate backwards for l and forwards for m1=n until l matches m
-    shift = l - m
-    l -= shift
-    m1 = n + shift
-    # now l = m, so the mth character is the m1th character
+    # the m1th character is the mth character
+    #  (can be found by iterating down from l and up from m1=n)
+    m1 = n + l - m
     # determine m1th character!
     return get_char(seed, m1)
 
