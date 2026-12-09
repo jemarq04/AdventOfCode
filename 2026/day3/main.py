@@ -3,9 +3,9 @@ def main() -> None:
     with open("inputs.txt") as infile:
         inputs.extend(list(line.strip()) for line in infile)
 
-    for row in inputs:
-        print("".join(row))
-    print()
+    # for row in inputs:
+    #    print("".join(row))
+    # print()
 
     result_part1 = 0
     for i in range(len(inputs)):
