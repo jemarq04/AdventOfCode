@@ -1,0 +1,21 @@
+line-length = 120
+show-fixes = true
+
+[lint]
+extend-select = [
+  "A",    # built-in shadowing
+  "C4",   # comprehensions
+  "ARG",  # unused arguments
+  "PL",   # Pylint codes
+  "I",    # sort imports
+  "PERF", # performance checks
+  "ANN",  # type annotations
+  "TC",   # type checking
+  "EM",   # error messages
+  "Q",    # quotations
+  "RET",  # early returns
+  "N",    # naming conventions
+]
+ignore = [
+  "PLR", # design-related Pylint codes
+]
