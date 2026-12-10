@@ -2,31 +2,30 @@ import argparse
 from math import ceil, sqrt
 
 
-def get_char(seed: str, m: int) -> str:
-    l0 = len(seed)
-    if m <= l0:
-        return seed[m - 1]
-
-    def get_min_iterations(l: int) -> int:
-        return ceil(0.5 * (-1 + sqrt(1 + 8 * (l - l0))))
-
-    def get_length(n: int) -> int:
-        return l0 + (n * (n + 1)) // 2
-
-    # get number of iterations that will contain mth character
-    n = get_min_iterations(m)
-    # after n iterations, length of string will be l
-    l = get_length(n)
-    # this means the lth character is also the nth by construction
-
-    # the m1th character is the mth character
-    #  (can be found by iterating down from l and up from m1=n)
-    m1 = n + l - m
-    # determine m1th character!
-    return get_char(seed, m1)
-
-
 def get_password(seed: str, start: int, size: int) -> str:
+    def get_char(seed: str, m: int) -> str:
+        l0 = len(seed)
+        if m <= l0:
+            return seed[m - 1]
+
+        def get_min_iterations(l: int) -> int:
+            return ceil(0.5 * (-1 + sqrt(1 + 8 * (l - l0))))
+
+        def get_length(n: int) -> int:
+            return l0 + (n * (n + 1)) // 2
+
+        # get number of iterations that will contain mth character
+        n = get_min_iterations(m)
+        # after n iterations, length of string will be l
+        l = get_length(n)
+        # this means the lth character is also the nth by construction
+
+        # the m1th character is the mth character
+        #  (can be found by iterating down from l and up from m1=n)
+        m1 = n + l - m
+        # determine m1th character!
+        return get_char(seed, m1)
+
     password = ""
     for i in range(start, start + size):
         password += get_char(seed, i)
