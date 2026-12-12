@@ -21,15 +21,15 @@ def main() -> None:
                 break
     print("Part 1:", result_part1)
 
-    def check_overlap(range1: (int, int), range2: (int, int)) -> bool:
+    def check_overlap(range1: list[int], range2: list[int]) -> bool:
         b1, e1 = range1
         b2, e2 = range2
         return b2 <= b1 <= e2 or b2 <= e1 <= e2
 
-    def merge_ranges(range1: (int, int), range2: (int, int)) -> bool:
+    def merge_ranges(range1: list[int], range2: list[int]) -> list[int]:
         b1, e1 = range1
         b2, e2 = range2
-        return min(b1, b2), max(e1, e2)
+        return [min(b1, b2), max(e1, e2)]
 
     fresh_ranges.sort()
     exclusive_ranges = []

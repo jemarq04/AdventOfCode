@@ -3,7 +3,7 @@ def main() -> None:
     with open("inputs.txt") as infile:
         grid.extend(list(line.strip()) for line in infile)
 
-    def remove_rolls(grid: list[list[str]]) -> (int, list[list[str]]):
+    def remove_rolls(grid: list[list[str]]) -> tuple[int, list[list[str]]]:
         removed = []
         new_grid = [["." if val == "x" else val for val in row] for row in grid]
         for cur_y, row in enumerate(grid):

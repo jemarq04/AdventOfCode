@@ -4,7 +4,7 @@ MAX_DIGITS_PART2 = 12
 
 def main() -> None:
 
-    def find_max_digit(bank: str, begin: int, end: int) -> (int, int):
+    def find_max_digit(bank: str, begin: int, end: int) -> tuple[int, int]:
         val = bank[begin:end]
         max_digit = -1
         max_index = -1
