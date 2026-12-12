@@ -1,11 +1,11 @@
 def main() -> None:
-    grid = []
+    grid: list[list[str | int]] = []
     with open("inputs.txt") as infile:
         grid.extend(list(line.strip()) for line in infile)
 
     result_part1 = 0
     for i in range(1, len(grid)):
-        for j, val in enumerate(grid[i]):
+        for j in range(len(grid[i])):
             if grid[i - 1][j] == "S" or type(grid[i - 1][j]) is int:
                 incident = grid[i - 1][j]
                 incident = 1 if incident == "S" else incident
