@@ -42,7 +42,7 @@ def solve(inputs: list[str]) -> int:
     return result
 
 
-def solve2(inputs: str) -> int:
+def solve2(inputs: list[str]) -> int:
     result = 0
 
     def is_match(col1: str, col2: str) -> bool:
