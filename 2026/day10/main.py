@@ -68,11 +68,16 @@ def solve_region(region: Region) -> int:
 
 def compute_heuristic(region: Region) -> list[list[int]]:
     nrows = len(region)
+    ncols = len(region[0])
+    robots = [(1, j) for j, tile in enumerate(region[1]) if tile == "@"]
     shelters = [(nrows - 2, j) for j, tile in enumerate(region[nrows - 2]) if tile == "S"]
-    result = [[0 for _ in range(len(region[0]))] for _ in range(nrows)]
-    for shelter in shelters:
+
+    result = [[0 for _ in range(ncols)] for _ in range(nrows)]
+    for idx, shelter in enumerate(shelters):
+        jmin = robots[idx][1]
+        jmax = robots[idx + 1][1] if idx < len(robots) - 1 else ncols
         for i in range(nrows):
-            for j in range(len(region[0])):
+            for j in range(jmin, jmax):
                 if region[i][j] in "#S":
                     continue
                 temp = find_shortest_path(region, (i, j), shelter)
@@ -95,6 +100,7 @@ def solve_broadcast(region: Region) -> int:
     while not check.empty():
         _, g, coords = check.get()
         if coords == shelters:
+            # print(g)
             return g
         # print_region(region, coords)
 
